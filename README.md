@@ -18,7 +18,7 @@ Every server is one Python file that speaks MCP over stdio, built on a tiny kit 
 **Where the gaps were:** a survey of the MCP ecosystem (December 2026) found most servers wrap a paid or keyed service, while UK specifics, email-authentication checks, read-only WordPress checks and local-file analysers were thin. This repo leans that way. A few servers (`sqlite_explorer`, `html_to_markdown`) sit in crowded categories; they are here because they are dependency-free and strictly read-only.
 
 <!-- SERVERS:START -->
-**58 servers**
+**69 servers**
 
 | Server | What it does | Tools |
 |---|---|---|
@@ -28,16 +28,20 @@ Every server is one Python file that speaks MCP over stdio, built on a tiny kit 
 | [`csv-tools`](servers/csv_tools.py) | profile, dedupe, filter, summarise and convert CSV/TSV data (inline text or sandboxed file) | `detect_delimiter`, `profile`, `dedupe`, `filter_rows`, `column_stats`, `to_json`, `to_markdown_table` |
 | [`date-math`](servers/date_math.py) | calendar date arithmetic (add, diff, business days, ISO weeks, quarters, age, countdown) for ISO dates only | `add`, `subtract`, `diff`, `business_days_between`, `add_business_days`, `weekday`, `iso_week`, `quarter_bounds`, `age`, `countdown` |
 | [`dependency-pin-check`](servers/dependency_pin_check.py) | check requirements.txt, pyproject.toml and package.json for loose pins, URL deps, duplicates and missing lockfiles (offline) | `check_requirements`, `check_pyproject`, `check_package_json`, `check_project` |
+| [`dmarc-report-reader`](servers/dmarc_report_reader.py) | read DMARC aggregate (RUA) report files (.xml, .xml.gz, .zip) from local disk and summarise pass/fail by source and disposition | `summarise_report`, `failing_sources`, `by_disposition`, `merge_reports` |
 | [`dns-lookup`](servers/dns_lookup.py) | DNS lookups through a raw DNS client (A AAAA MX TXT NS CNAME SOA CAA PTR), resolver comparison and reverse lookups | `lookup`, `compare_resolvers`, `reverse_lookup` |
 | [`dotenv-lint`](servers/dotenv_lint.py) | lint .env files, compare .env with .env.example, and check .env patterns are git-ignored (key names only, never values) | `lint`, `compare_env`, `check_gitignore` |
 | [`duplicate-files`](servers/duplicate_files.py) | find duplicate files (same size, then same SHA-256) and report wasted space. READ-ONLY | `find_duplicates` |
 | [`email-auth-check`](servers/email_auth_check.py) | check a domain's email authentication DNS records (SPF, DMARC, DKIM, MX, MTA-STS) and parse pasted records | `check_domain`, `parse_spf`, `parse_dmarc`, `parse_dkim` |
+| [`email-header-analyzer`](servers/email_header_analyzer.py) | analyse raw email headers (pasted text or a local .eml file under MCP_ROOT): parsed fields, Received-chain delays, SPF/DKIM/DMARC verdicts and spoofing signals | `parse_headers`, `hop_delays`, `auth_results`, `spoof_signals` |
 | [`encode-decode`](servers/encode_decode.py) | encode/decode text (base64, base32, url, hex, html entities, punycode, rot13, ascii85), decode JWTs WITHOUT verifying them, inspect Unicode and parse data: URIs | `encode`, `decode`, `jwt_decode`, `unicode_inspect`, `parse_data_uri` |
+| [`eol-checker`](servers/eol_checker.py) | end-of-life and support status for PHP, WordPress, Node.js, MySQL, Ubuntu and more, from endoflife.date | `product_eol`, `check_versions`, `supported_php`, `upcoming_eol` |
 | [`evidence-check`](servers/evidence_check.py) | catch VERIFIED claims that carry no evidence | `check_claims`, `downgrade_unproven` |
 | [`file-integrity`](servers/file_integrity.py) | sha256 manifests and integrity checks for files inside the sandbox folder (read-only, streamed, bounded) | `make_manifest`, `verify_manifest`, `compare_files`, `hash_tree_summary` |
 | [`file-tree`](servers/file_tree.py) | read-only folder tree, file search, recent changes and disk usage by folder | `tree`, `find`, `recently_changed`, `disk_usage_by_dir` |
 | [`frontmatter-tools`](servers/frontmatter_tools.py) | read, validate and edit Markdown front matter (YAML subset between --- lines, or TOML between +++ lines) | `parse_frontmatter`, `list_keys`, `validate_required`, `strip_frontmatter`, `set_key` |
 | [`gitignore-gen`](servers/gitignore_gen.py) | generate .gitignore files from built-in stack templates and find files in a folder that should probably be ignored | `list_stacks`, `generate_gitignore`, `check_ignore_risks` |
+| [`htaccess-lint`](servers/htaccess_lint.py) | offline heuristic linter for Apache .htaccess (and a basic php.ini checker), with rule explainer and redirect simulator | `lint_htaccess`, `explain_rule`, `simulate_redirect`, `lint_php_ini` |
 | [`html-meta-extract`](servers/html_meta_extract.py) | extract title, meta, canonical, robots, Open Graph, Twitter, hreflang, headings and image alt gaps from a page's HTML or URL | `extract_meta` |
 | [`html-to-markdown`](servers/html_to_markdown.py) | convert HTML to Markdown or plain text, strip tags, and extract the main article text (offline, no network) | `html_to_markdown`, `strip_tags`, `extract_main_text` |
 | [`http-headers-audit`](servers/http_headers_audit.py) | audit a URL's redirect chain and HTTP response headers (security headers, cookies, disclosure, compression, caching) | `audit`, `grade_headers` |
@@ -47,6 +51,7 @@ Every server is one Python file that speaks MCP over stdio, built on a tiny kit 
 | [`licence-check`](servers/licence_check.py) | identify a local project's licence from LICENSE text and package.json / pyproject.toml / Cargo.toml, and explain SPDX licences | `spdx_info`, `identify_text`, `check_project` |
 | [`link-checker`](servers/link_checker.py) | extract links from a page and check them for broken, redirected and slow responses (bounded, polite) | `extract_links`, `check_links`, `check_page` |
 | [`log-analyzer`](servers/log_analyzer.py) | analyse nginx/apache access logs and simple ISO-timestamp app logs (read-only, streamed) | `top_ips`, `status_breakdown`, `top_404_paths`, `slow_requests`, `bot_share`, `requests_per_hour`, `error_lines`, `summary` |
+| [`mailbox-reader`](servers/mailbox_reader.py) | read-only viewer for LOCAL mbox, Maildir and single .eml files (list, search, get one message, list attachments); never writes or sends | `list_messages`, `search`, `get_message`, `attachments` |
 | [`markdown-lint`](servers/markdown_lint.py) | lint Markdown (broken relative links and anchors, heading skips, unclosed fences, empty links, missing alt text, bare URLs, TODOs) | `lint`, `check_links_in_folder` |
 | [`markdown-table`](servers/markdown_table.py) | convert between CSV, JSON and Markdown tables; tidy, sort and transpose GFM tables | `csv_to_table`, `json_to_table`, `table_to_csv`, `table_to_json`, `format_table`, `sort_by_column`, `transpose` |
 | [`markdown-toc`](servers/markdown_toc.py) | list Markdown headings, build or refresh a table of contents with GitHub-style anchors, check heading order | `headings`, `generate_toc`, `update_toc`, `check_heading_order` |
@@ -63,6 +68,7 @@ Every server is one Python file that speaks MCP over stdio, built on a tiny kit 
 | [`secret-scan`](servers/secret_scan.py) | scan files or text for committed secrets (private keys, cloud/API tokens, JWTs) and report redacted locations only | `scan_text`, `scan_path` |
 | [`semver-tools`](servers/semver_tools.py) | parse, compare, bump, sort and range-match version numbers (SemVer + npm ranges, PEP 440 subset) | `parse`, `compare`, `bump`, `satisfies`, `sort_versions`, `max_satisfying` |
 | [`seo-onpage-audit`](servers/seo_onpage_audit.py) | score a page's on-page SEO basics from its HTML and return a prioritised fix list | `audit_html`, `audit_url` |
+| [`spf-analyzer`](servers/spf_analyzer.py) | parse, lint and count DNS lookups of an SPF record you supply, optionally resolving include/redirect through public DNS | `parse_spf`, `count_lookups`, `lint`, `flatten_preview` |
 | [`sqlite-explorer`](servers/sqlite_explorer.py) | explore a SQLite database strictly read-only (list tables, describe, sample rows, run one SELECT) | `list_tables`, `describe_table`, `sample_rows`, `run_select` |
 | [`stats-tools`](servers/stats_tools.py) | descriptive statistics, percentiles, correlation, regression, moving averages, outliers, histograms (stdlib statistics) | `describe`, `percentile`, `quartiles`, `correlation`, `linear_regression`, `moving_average`, `zscore_outliers`, `histogram`, `frequency_table` |
 | [`text-diff`](servers/text_diff.py) | compare text and apply unified diffs (inline text or sandboxed files) | `unified_diff`, `word_diff`, `similarity_ratio`, `apply_patch`, `compare_files` |
@@ -71,14 +77,19 @@ Every server is one Python file that speaks MCP over stdio, built on a tiny kit 
 | [`tls-cert-check`](servers/tls_cert_check.py) | check a site's TLS certificate (expiry, issuer, SANs, protocol, cipher, chain verification, hostname match) | `check`, `check_many` |
 | [`todo-finder`](servers/todo_finder.py) | find TODO/FIXME/HACK/XXX/NOTE comments in a folder, with file:line, grouped and counted (read-only) | `find_todos` |
 | [`token-estimate`](servers/token_estimate.py) | rough token counts, budget fitting, chunking and cost estimates for LLM prompts (heuristic, not a real tokenizer) | `estimate_tokens`, `fit_to_budget`, `chunk_text`, `cost_estimate` |
+| [`uc-assessment-period`](servers/uc_assessment_period.py) | Universal Credit assessment period helper (period for a date, list periods, days left, totals per period); not advice | `period_for_date`, `list_periods`, `days_left`, `split_by_period` |
 | [`uk-bank-holidays`](servers/uk_bank_holidays.py) | UK bank holidays and working-day counts from the official gov.uk data | `bank_holidays`, `is_bank_holiday`, `next_bank_holiday`, `working_days_between` |
 | [`uk-postcode`](servers/uk_postcode.py) | UK postcode lookup via postcodes.io plus offline postcode formatting and format checks | `lookup`, `validate`, `reverse_geocode`, `nearest`, `normalise`, `split` |
 | [`uk-self-employment`](servers/uk_self_employment.py) | summarise bank-statement CSVs into UK Universal Credit assessment periods (income and expenses separately) and work out simplified mileage | `summarise_bank_csv`, `list_periods`, `mileage_claim` |
 | [`uk-tax-dates`](servers/uk_tax_dates.py) | UK tax-year dates, Self Assessment deadlines and Universal Credit assessment periods (offline) | `tax_year_for`, `tax_year_dates`, `self_assessment_deadlines`, `uc_assessment_period`, `days_until` |
 | [`uk-vat`](servers/uk_vat.py) | UK VAT arithmetic with exact decimals (add, remove, multi-rate breakdown, rates, registration threshold check) | `vat_add`, `vat_remove`, `vat_breakdown`, `rates`, `registration_threshold_check` |
 | [`unit-convert`](servers/unit_convert.py) | exact unit conversion (length, mass, volume, temperature, speed, area, data size, energy, pressure, time) with explanations | `convert`, `list_units`, `explain_conversion` |
+| [`uptime-timing`](servers/uptime_timing.py) | time HTTP(S) requests to ONE named host (DNS, TCP, TLS, first byte, total), repeat samples, single-port connect check, compare 2-5 URLs | `time_request`, `sample`, `port_check`, `compare_urls` |
 | [`url-safety-parse`](servers/url_safety_parse.py) | parse, clean, normalise and sanity-check URLs offline (tracking params, homographs, look-alike domains, red flags) | `parse_url`, `strip_tracking`, `normalise_url`, `same_url`, `red_flags` |
 | [`workspace-log`](servers/workspace_log.py) | a shared work log + handovers for two assistants. Append-only; refuses secrets and unproven VERIFIED | `read_log`, `append_log`, `list_handovers`, `read_handover` |
+| [`wp-exposure-check`](servers/wp_exposure_check.py) | GET-only exposure checks (user list, xmlrpc, leftover files) for ONE WordPress site you own or have permission to test | `check_rest_users`, `check_xmlrpc`, `check_exposed_files`, `summary` |
+| [`wp-local-audit`](servers/wp_local_audit.py) | read-only audit of a LOCAL WordPress folder (versions, wp-config risks, suspicious PHP, permissions) | `inventory`, `config_risks`, `suspicious_php`, `permissions` |
+| [`wp-org-info`](servers/wp_org_info.py) | plugin, theme and core version facts from the public no-key WordPress.org API, plus 'am I behind?' comparison | `plugin_info`, `theme_info`, `latest_core`, `compare_versions` |
 | [`wp-site-fingerprint`](servers/wp_site_fingerprint.py) | passively detect WordPress, theme and plugin slugs and versions from a homepage's HTML and headers | `fingerprint_html`, `fingerprint_url` |
 <!-- SERVERS:END -->
 

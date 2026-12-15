@@ -36,6 +36,12 @@
         "/path/to/mcp-servers/servers/dependency_pin_check.py"
       ]
     },
+    "dmarc-report-reader": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/dmarc_report_reader.py"
+      ]
+    },
     "dns-lookup": {
       "command": "python3",
       "args": [
@@ -60,10 +66,22 @@
         "/path/to/mcp-servers/servers/email_auth_check.py"
       ]
     },
+    "email-header-analyzer": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/email_header_analyzer.py"
+      ]
+    },
     "encode-decode": {
       "command": "python3",
       "args": [
         "/path/to/mcp-servers/servers/encode_decode.py"
+      ]
+    },
+    "eol-checker": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/eol_checker.py"
       ]
     },
     "evidence-check": {
@@ -94,6 +112,12 @@
       "command": "python3",
       "args": [
         "/path/to/mcp-servers/servers/gitignore_gen.py"
+      ]
+    },
+    "htaccess-lint": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/htaccess_lint.py"
       ]
     },
     "html-meta-extract": {
@@ -148,6 +172,12 @@
       "command": "python3",
       "args": [
         "/path/to/mcp-servers/servers/log_analyzer.py"
+      ]
+    },
+    "mailbox-reader": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/mailbox_reader.py"
       ]
     },
     "markdown-lint": {
@@ -246,6 +276,12 @@
         "/path/to/mcp-servers/servers/seo_onpage_audit.py"
       ]
     },
+    "spf-analyzer": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/spf_analyzer.py"
+      ]
+    },
     "sqlite-explorer": {
       "command": "python3",
       "args": [
@@ -294,6 +330,12 @@
         "/path/to/mcp-servers/servers/token_estimate.py"
       ]
     },
+    "uc-assessment-period": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/uc_assessment_period.py"
+      ]
+    },
     "uk-bank-holidays": {
       "command": "python3",
       "args": [
@@ -330,6 +372,12 @@
         "/path/to/mcp-servers/servers/unit_convert.py"
       ]
     },
+    "uptime-timing": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/uptime_timing.py"
+      ]
+    },
     "url-safety-parse": {
       "command": "python3",
       "args": [
@@ -340,6 +388,24 @@
       "command": "python3",
       "args": [
         "/path/to/mcp-servers/servers/workspace_log.py"
+      ]
+    },
+    "wp-exposure-check": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/wp_exposure_check.py"
+      ]
+    },
+    "wp-local-audit": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/wp_local_audit.py"
+      ]
+    },
+    "wp-org-info": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/wp_org_info.py"
       ]
     },
     "wp-site-fingerprint": {
