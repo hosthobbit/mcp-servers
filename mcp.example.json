@@ -1,8 +1,352 @@
 {
   "mcpServers": {
-    "appstore-research": { "command": "python3", "args": ["/path/to/mcp-servers/servers/appstore_research.py"] },
-    "injection-scan":    { "command": "python3", "args": ["/path/to/mcp-servers/servers/injection_scan.py"] },
-    "evidence-check":    { "command": "python3", "args": ["/path/to/mcp-servers/servers/evidence_check.py"] },
-    "workspace-log":     { "command": "python3", "args": ["/path/to/mcp-servers/servers/workspace_log.py"], "env": { "WORKSPACE_DIR": "~/Work/shared" } }
+    "appstore-research": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/appstore_research.py"
+      ]
+    },
+    "calc-safe": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/calc_safe.py"
+      ]
+    },
+    "cron-explain": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/cron_explain.py"
+      ]
+    },
+    "csv-tools": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/csv_tools.py"
+      ]
+    },
+    "date-math": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/date_math.py"
+      ]
+    },
+    "dependency-pin-check": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/dependency_pin_check.py"
+      ]
+    },
+    "dns-lookup": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/dns_lookup.py"
+      ]
+    },
+    "dotenv-lint": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/dotenv_lint.py"
+      ]
+    },
+    "duplicate-files": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/duplicate_files.py"
+      ]
+    },
+    "email-auth-check": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/email_auth_check.py"
+      ]
+    },
+    "encode-decode": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/encode_decode.py"
+      ]
+    },
+    "evidence-check": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/evidence_check.py"
+      ]
+    },
+    "file-integrity": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/file_integrity.py"
+      ]
+    },
+    "file-tree": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/file_tree.py"
+      ]
+    },
+    "frontmatter-tools": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/frontmatter_tools.py"
+      ]
+    },
+    "gitignore-gen": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/gitignore_gen.py"
+      ]
+    },
+    "html-meta-extract": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/html_meta_extract.py"
+      ]
+    },
+    "html-to-markdown": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/html_to_markdown.py"
+      ]
+    },
+    "http-headers-audit": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/http_headers_audit.py"
+      ]
+    },
+    "id-and-hash-tools": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/id_and_hash_tools.py"
+      ]
+    },
+    "injection-scan": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/injection_scan.py"
+      ]
+    },
+    "json-tools": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/json_tools.py"
+      ]
+    },
+    "licence-check": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/licence_check.py"
+      ]
+    },
+    "link-checker": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/link_checker.py"
+      ]
+    },
+    "log-analyzer": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/log_analyzer.py"
+      ]
+    },
+    "markdown-lint": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/markdown_lint.py"
+      ]
+    },
+    "markdown-table": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/markdown_table.py"
+      ]
+    },
+    "markdown-toc": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/markdown_toc.py"
+      ]
+    },
+    "money-math": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/money_math.py"
+      ]
+    },
+    "number-words": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/number_words.py"
+      ]
+    },
+    "password-strength": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/password_strength.py"
+      ]
+    },
+    "pii-redact": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/pii_redact.py"
+      ]
+    },
+    "rdap-domain": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/rdap_domain.py"
+      ]
+    },
+    "readability-score": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/readability_score.py"
+      ]
+    },
+    "regex-lab": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/regex_lab.py"
+      ]
+    },
+    "repo-stats": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/repo_stats.py"
+      ]
+    },
+    "robots-sitemap-check": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/robots_sitemap_check.py"
+      ]
+    },
+    "schema-jsonld-validate": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/schema_jsonld_validate.py"
+      ]
+    },
+    "secret-scan": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/secret_scan.py"
+      ]
+    },
+    "semver-tools": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/semver_tools.py"
+      ]
+    },
+    "seo-onpage-audit": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/seo_onpage_audit.py"
+      ]
+    },
+    "sqlite-explorer": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/sqlite_explorer.py"
+      ]
+    },
+    "stats-tools": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/stats_tools.py"
+      ]
+    },
+    "text-diff": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/text_diff.py"
+      ]
+    },
+    "text-stats": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/text_stats.py"
+      ]
+    },
+    "time-zones": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/time_zones.py"
+      ]
+    },
+    "tls-cert-check": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/tls_cert_check.py"
+      ]
+    },
+    "todo-finder": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/todo_finder.py"
+      ]
+    },
+    "token-estimate": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/token_estimate.py"
+      ]
+    },
+    "uk-bank-holidays": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/uk_bank_holidays.py"
+      ]
+    },
+    "uk-postcode": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/uk_postcode.py"
+      ]
+    },
+    "uk-self-employment": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/uk_self_employment.py"
+      ]
+    },
+    "uk-tax-dates": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/uk_tax_dates.py"
+      ]
+    },
+    "uk-vat": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/uk_vat.py"
+      ]
+    },
+    "unit-convert": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/unit_convert.py"
+      ]
+    },
+    "url-safety-parse": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/url_safety_parse.py"
+      ]
+    },
+    "workspace-log": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/workspace_log.py"
+      ]
+    },
+    "wp-site-fingerprint": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp-servers/servers/wp_site_fingerprint.py"
+      ]
+    }
   }
 }

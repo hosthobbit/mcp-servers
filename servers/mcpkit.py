@@ -10,6 +10,7 @@ Usage:
 """
 import json, sys, traceback
 
+MAX_OUTPUT = 50000
 SUPPORTED = ("2025-06-18", "2025-03-26", "2024-11-05")
 
 
@@ -60,6 +61,8 @@ class Server:
         try:
             out = t["fn"](**args)
             text = out if isinstance(out, str) else json.dumps(out, indent=2, ensure_ascii=False)
+            if len(text) > MAX_OUTPUT:
+                text = text[:MAX_OUTPUT] + f"\n...[truncated, {len(text) - MAX_OUTPUT} more characters]"
             return {"content": [{"type": "text", "text": text}]}
         except Exception as e:  # tool-level failure: report, don't crash
             return {"isError": True, "content": [{"type": "text", "text": f"{type(e).__name__}: {e}"}]}

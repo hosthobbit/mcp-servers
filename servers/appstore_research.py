@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+"""MCP server: free, no-login app research (Apple iTunes API + Hacker News)."""
 """MCP server: free, no-login app research (Apple iTunes API + Hacker News)."""
 import json, os, sys, time, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
