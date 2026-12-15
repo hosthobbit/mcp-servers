@@ -8,7 +8,7 @@ Usage:
     def echo(text): return text
     s.run()
 """
-import json, sys, traceback
+import inspect, json, sys, traceback
 
 MAX_OUTPUT = 50000
 SUPPORTED = ("2025-06-18", "2025-03-26", "2024-11-05")
@@ -59,6 +59,12 @@ class Server:
         if missing:
             return {"isError": True, "content": [{"type": "text", "text": f"Missing required argument(s): {', '.join(missing)}"}]}
         try:
+            params = inspect.signature(t["fn"]).parameters
+            if not any(p.kind is inspect.Parameter.VAR_KEYWORD for p in params.values()):
+                unknown = [k for k in args if k not in params]
+                if unknown:
+                    allowed = ", ".join(params) or "none"
+                    return {"isError": True, "content": [{"type": "text", "text": f"Unknown argument(s): {', '.join(map(str, unknown))}. Allowed: {allowed}"}]}
             out = t["fn"](**args)
             text = out if isinstance(out, str) else json.dumps(out, indent=2, ensure_ascii=False)
             if len(text) > MAX_OUTPUT:
@@ -76,6 +82,9 @@ class Server:
                 msg = json.loads(line)
             except Exception:
                 print(json.dumps({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}), flush=True)
+                continue
+            if not isinstance(msg, dict):  # JSON-RPC batches/scalars: reply, don't crash
+                print(json.dumps({"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request: expected a JSON object"}}), flush=True)
                 continue
             resp = self.handle(msg)
             if resp is not None:
