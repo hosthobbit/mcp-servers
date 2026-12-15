@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "appstore-research": { "command": "python3", "args": ["/path/to/mcp-servers/servers/appstore_research.py"] },
+    "injection-scan":    { "command": "python3", "args": ["/path/to/mcp-servers/servers/injection_scan.py"] },
+    "evidence-check":    { "command": "python3", "args": ["/path/to/mcp-servers/servers/evidence_check.py"] },
+    "workspace-log":     { "command": "python3", "args": ["/path/to/mcp-servers/servers/workspace_log.py"], "env": { "WORKSPACE_DIR": "~/Work/shared" } }
+  }
+}
