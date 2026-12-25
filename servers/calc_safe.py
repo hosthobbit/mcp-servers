@@ -23,6 +23,8 @@ class Calc:
     def __init__(self, variables, mode, precision):
         self.dec = mode == "decimal"
         self.vars = {}
+        if variables is not None and not isinstance(variables, dict):
+            raise ValueError("variables must be an object, for example {\"x\": 2}")
         for k, v in (variables or {}).items():
             if not isinstance(k, str) or not k.isidentifier():
                 raise ValueError(f"variable name {k!r} is not a valid identifier")
