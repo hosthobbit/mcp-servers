@@ -104,5 +104,13 @@ class CalcSafe(unittest.TestCase):
         self.assertEqual(len(out[5]["result"]["tools"]), 2)
 
 
+class VariablesTypeTests(unittest.TestCase):
+    def test_non_object_variables_gets_a_clear_error(self):
+        import calc_safe
+        res = calc_safe.s.call("evaluate", {"expression": "1+1", "variables": "x"})
+        self.assertTrue(res["isError"])
+        self.assertIn("variables must be an object", res["content"][0]["text"])
+
+
 if __name__ == "__main__":
     unittest.main()
